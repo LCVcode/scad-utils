@@ -8,6 +8,11 @@ module copy_mirror_y(obj) {
   mirror([0, 1, 0]) children();
 }
 
+module copy_mirror_z(obj) {
+  children();
+  mirror([0, 0, 1]) children();
+}
+
 module copy_rotate(angle) {
   children();
   
