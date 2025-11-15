@@ -299,4 +299,55 @@ module measuring_tape_holder() {
   }
 
 }
-measuring_tape_holder();
+// measuring_tape_holder();
+
+// This is a two-part hanger for a triangle
+module triangle_hanger() {
+  // Real-world measurements
+  triangle_thickness = 8;
+  foot_thickness = 8;
+  foot_width = 24;
+
+  // Parameters
+  slot_length = inches(1.3);
+  slot_wall_thickness = 6;
+  slot_z_offset = 0;
+  tolerance = 1.5;
+
+  hanger_backing(width=2);
+
+  x1 = -min(2, (foot_width - triangle_thickness)/2 - tolerance);
+  x2 = x1 - triangle_thickness - 2*tolerance;
+  x3 = x2 - slot_wall_thickness;
+  x4 = 4;
+  y1 = -slot_length;
+  y2 = y1 - slot_wall_thickness;
+  rotate([90, 0, 90])
+  linear_extrude(slot_length, center=true)
+  round_poly([
+      [ 0, 0, 0],
+      [x1,y1, 0],
+      [x2,y1, 0],
+      [x2, 0, 0.75 * slot_wall_thickness],
+      [x3, 0, 0],
+      [x3,y2, 0.75 * slot_wall_thickness],
+      [x4,y2, 0],
+      [x4, 0, 0],
+  ]);
+
+  x5 = foot_thickness + 2*tolerance;
+  x6 = x5 + slot_wall_thickness;
+
+  translate([-slot_length/2, 0, 0])
+  rotate([90, 0, 180])
+  linear_extrude(foot_width, center=true)
+  round_poly([
+      [x4,y1, 0],
+      [x5,y1, 0],
+      [x5, 0, 0],
+      [x6, 0, 0],
+      [x6,y2, 0],
+      [x4,y2, 0],
+  ]);
+}
+triangle_hanger();
