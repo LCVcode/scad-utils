@@ -23,7 +23,8 @@ COUNTERTOP_HEIGHT = CABINET_HEIGHT + inches(5.5) + inches(0.5);
 CLEARANCE_ABOVE_COUNTERTOP = CEILING_HEIGHT - (COUNTERTOP_HEIGHT + inches(1.5));
 
 // Helper function to report required lumber components
-module report(count, dim1, dim2, dim3) {echo("MATERIAL REPORT: Quantity:", count, "Dimensions: ", dim1, dim2, dim3);}
+module report(count, dim1, dim2, dim3) {echo("MATERIAL REPORT: Quantity:",
+count, "Dimensions: ", dim1, dim2, dim3);}
 
 // The third-party pre-made cabinets
 module cabinet() {
@@ -41,7 +42,7 @@ module base_support(cross_count=4) {
     width_wise_stride = (CABINET_WIDTH - inches(1.5)) / (cross_count-1);
 
     // Width-wise support
-    report(2, 2, 6, width_wise_length);
+    report(2, 2, 6, 12 * width_wise_length);
     color("DarkTurquoise")
     copy_mirror_y()
     translate([
@@ -53,7 +54,7 @@ module base_support(cross_count=4) {
     dimensional_lumber(2, 6, width_wise_length);
 
     // Depth-wise support
-    report(cross_count, 2, 6, depth_wise_length);
+    report(cross_count, 2, 6, 12 * depth_wise_length);
     color("steelblue")
     for (i=[0:cross_count-1]) {
         translate([
@@ -69,7 +70,7 @@ module base_support(cross_count=4) {
 // The two 2x12 vertical supports
 module vertical_supports() {
     // The 1x12s
-    report(2, 2, 12, mm_to_feet(CEILING_HEIGHT));
+    report(2, 2, 12, 12 * mm_to_feet(CEILING_HEIGHT));
     color("indianred")
     copy_mirror_x()
     translate([
@@ -120,11 +121,13 @@ module shelf() {
     rotate([90, 0, 0]) dimensional_lumber(1, 2, mm_to_feet(CABINET_DEPTH - inches(1)));
 
     // 1x12 shelf top
+    report(1, 1, 12, mm_to_feet(CABINET_WIDTH));
     color("beige")
     translate([0, 0, inches(1)])
     rotate([0, 90, 0]) dimensional_lumber(1, 12, mm_to_feet(CABINET_WIDTH));
 
-    // Shelf faecia
+    // 1x3 Shelf faecia
+    report(1, 1, 3, mm_to_feet(CABINET_WIDTH - inches(2)));
     color("khaki")
     translate([0, -CABINET_DEPTH/2, 0])
     rotate([90, 0, 90]) dimensional_lumber(1, 3, mm_to_feet(CABINET_WIDTH - inches(2)));
@@ -165,12 +168,12 @@ module top_header() {
 module built_in_shelving_unit() {
     cabinet();
 
-    base_support();
+    // base_support();
     vertical_supports();
 
     countertop();
 
-    shelves(3);
+    !shelves(3);
     support_faecia();
 
     top_header();
