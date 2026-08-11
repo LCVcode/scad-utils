@@ -10,7 +10,6 @@ use <../scad-utils/lumber.scad>
 use <../scad-utils/modifiers.scad>
 
 $fn = $preview ? 16 : 64;
-
 // ----- Fixed Values -----
 CABINET_WIDTH = inches(36);
 CABINET_DEPTH = inches(12);
@@ -75,16 +74,16 @@ module vertical_supports() {
     copy_mirror_x()
     translate([
         (CABINET_WIDTH + inches(1.5))/2,
-        (CABINET_DEPTH - inches(11.5))/2,
+        (CABINET_DEPTH - inches(11))/2,
         CEILING_HEIGHT/2
     ])
-    dimensional_lumber(2, 12, mm_to_feet(CEILING_HEIGHT));
+    lumber_2x12(mm_to_feet(CEILING_HEIGHT));
 
     // Two horizontal 2x2 supports across ceiling
     report(2, 2, 2, mm_to_feet(CABINET_WIDTH));
     color("tomato")
-    translate([0, inches(0.25), 0]) copy_mirror_y()
-    translate([0, inches(5), CEILING_HEIGHT - inches(1.5)/2])
+    translate([0, inches(0.5), 0]) copy_mirror_y()
+    translate([0, inches(4.75), CEILING_HEIGHT - inches(1.5)/2])
     rotate([0, 90, 0]) dimensional_lumber(2, 2, mm_to_feet(CABINET_WIDTH));
 }
 
@@ -100,8 +99,8 @@ module countertop() {
         // 1x12 countertop
         report(1, 1, 12, mm_to_feet(CABINET_WIDTH));
         color("palegreen")
-        translate([0, -inches(13)/2, inches(0.5)/2]) rotate([90, 90, 90])
-        dimensional_lumber(1, 12, mm_to_feet(CABINET_WIDTH));
+        translate([0, -inches(12.5)/2, inches(0.5)/2]) rotate([90, 90, 90])
+        lumber_1x12(mm_to_feet(CABINET_WIDTH));
     }
 }
 
@@ -117,19 +116,19 @@ module shelf() {
     report(1, 1, 2, mm_to_feet(CABINET_DEPTH - inches(1)));
     color("tan")
     copy_mirror_x()
-    translate([(CABINET_WIDTH - inches(0.5))/2, -inches(0.25), 0])
-    rotate([90, 0, 0]) dimensional_lumber(1, 2, mm_to_feet(CABINET_DEPTH - inches(1)));
+    translate([(CABINET_WIDTH - inches(0.5))/2, 0, 0])
+    rotate([90, 0, 0]) dimensional_lumber(1, 2, mm_to_feet(CABINET_DEPTH - inches(1.5)));
 
     // 1x12 shelf top
     report(1, 1, 12, mm_to_feet(CABINET_WIDTH));
     color("beige")
-    translate([0, 0, inches(1)])
-    rotate([0, 90, 0]) dimensional_lumber(1, 12, mm_to_feet(CABINET_WIDTH));
+    translate([0, inches(0.25), inches(1)])
+    rotate([0, 90, 0]) lumber_1x12(mm_to_feet(CABINET_WIDTH));
 
     // 1x3 Shelf faecia
     report(1, 1, 3, mm_to_feet(CABINET_WIDTH - inches(2)));
     color("khaki")
-    translate([0, -CABINET_DEPTH/2, 0])
+    translate([0, -CABINET_DEPTH/2 + inches(0.5), 0])
     rotate([90, 0, 90]) dimensional_lumber(1, 3, mm_to_feet(CABINET_WIDTH - inches(2)));
 }
 
@@ -148,19 +147,19 @@ module support_faecia() {
     // Upper faecia
     color("orchid")
     copy_mirror_x()
-    translate([CABINET_WIDTH/2 + inches(0.25), -inches(12)/2 + inches(0.25), (CEILING_HEIGHT + COUNTERTOP_HEIGHT)/2])
+    translate([CABINET_WIDTH/2 + inches(0.25), -inches(11)/2 + inches(0.25), (CEILING_HEIGHT + COUNTERTOP_HEIGHT)/2])
     rotate([0, 0, 90]) dimensional_lumber(1, 3, mm_to_feet(CEILING_HEIGHT - COUNTERTOP_HEIGHT));
 
     // Lower faecia
     color("plum")
     copy_mirror_x()
-    translate([CABINET_WIDTH/2 + inches(0.75), -inches(12)/2 + inches(0.25), COUNTERTOP_HEIGHT/2])
+    translate([CABINET_WIDTH/2 + inches(0.75), -inches(11)/2 + inches(0.25), COUNTERTOP_HEIGHT/2])
     rotate([0, 0, 90]) dimensional_lumber(1, 2, mm_to_feet(COUNTERTOP_HEIGHT));
 }
 
 module top_header() {
     color("darkorange")
-    translate([0, -CABINET_DEPTH/2 + inches(0.25), CEILING_HEIGHT - inches(7.5)/2])
+    translate([0, -CABINET_DEPTH/2 + inches(0.75), CEILING_HEIGHT - inches(7.5)/2])
     rotate([90, 0, 90]) dimensional_lumber(1, 8, mm_to_feet(CABINET_WIDTH - inches(2)));
 }
 
@@ -168,12 +167,12 @@ module top_header() {
 module built_in_shelving_unit() {
     cabinet();
 
-    // base_support();
+    base_support();
     vertical_supports();
 
     countertop();
 
-    !shelves(3);
+    shelves(3);
     support_faecia();
 
     top_header();
