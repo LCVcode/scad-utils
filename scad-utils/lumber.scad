@@ -22,10 +22,22 @@ module lumber(width, height, length, radius, center=true) {
   resolution = $preview ? 30 : 5);
 };
 
+function actual_lumber_dimension(nominal) =
+  nominal == 1  ? 0.75  :
+  nominal == 2  ? 1.5   :
+  nominal == 3  ? 2.5   :
+  nominal == 4  ? 3.5   :
+  nominal == 6  ? 5.5   :
+  nominal == 8  ? 7.25  :
+  nominal == 10 ? 9.25  :
+  nominal == 12 ? 11.25 :
+  undef;
+
 module dimensional_lumber(width, height, length, center=true) {
   /*
   
-  Standard American dimensional lumber.  Width and height arguments are in inches, as used in dimensional lumber measurements.  Length is in feet.
+  Standard American dimensional lumber.  Width and height arguments are nominal
+  dimensions in inches.  Length is in feet.
   
   Examples:
   Get an 8 foot 2x4:
@@ -35,7 +47,13 @@ module dimensional_lumber(width, height, length, center=true) {
     dimensional_lumber(4, 4, 3);
   
   */
-  lumber(width=width-0.5, height=height-0.5, radius=1/8, length=length, center=center);
+  actual_width = actual_lumber_dimension(width);
+  actual_height = actual_lumber_dimension(height);
+
+  assert(!is_undef(actual_width), str("Unsupported nominal lumber width: ", width));
+  assert(!is_undef(actual_height), str("Unsupported nominal lumber height: ", height));
+
+  lumber(width=actual_width, height=actual_height, radius=1/8, length=length, center=center);
 }
 
 module 2x4_lumber(length, center=true) {
@@ -43,9 +61,9 @@ module 2x4_lumber(length, center=true) {
 }
 
 module 2x6_lumber(length, center=true) {
-  lumber(width=5.5, height=1.5, length=length, radius=1/8, center=center);
+  dimensional_lumber(width=6, height=2, length=length, center=center);
 }
 
 module 4x4_lumber(length, center=true) {
-  lumber(width=3.5, height=3.5, length=length, radius=1/8, center=center);
+  dimensional_lumber(width=4, height=4, length=length, center=center);
 }
