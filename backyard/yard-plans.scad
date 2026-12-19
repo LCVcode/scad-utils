@@ -1,5 +1,5 @@
-use <../scad-utils/modifiers.scad>
-use <../scad-utils/lumber.scad>
+use <../utils/modifiers.scad>
+use <../utils/lumber.scad>
 use <compost-bin.scad>
 
 $fn = $preview ? 16 : 128;

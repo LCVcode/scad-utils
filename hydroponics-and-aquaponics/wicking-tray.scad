@@ -1,7 +1,7 @@
 $fn = $preview ? 16 : 360;
 
-use <../scad-utils/scale.scad>
-use <../scad-utils/modifiers.scad>
+use <../utils/scale.scad>
+use <../utils/modifiers.scad>
 
 
 /*

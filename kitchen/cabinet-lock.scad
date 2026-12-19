@@ -1,5 +1,5 @@
-use <../scad-utils/modifiers.scad>
-use <../scad-utils/round-poly.scad>
+use <../utils/modifiers.scad>
+use <../utils/round-poly.scad>
 
 $fn = $preview ? 24 : 128;
 

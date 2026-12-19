@@ -1,4 +1,4 @@
-use <../scad-utils/modifiers.scad>
+use <../utils/modifiers.scad>
 
 $fn = $preview ? 64 : 256;
 

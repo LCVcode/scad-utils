@@ -1,6 +1,6 @@
-use <../scad-utils/round-poly.scad>
-use <../scad-utils/scale.scad>
-use <../scad-utils/lumber.scad>
+use <../utils/round-poly.scad>
+use <../utils/scale.scad>
+use <../utils/lumber.scad>
 
 LID_WIDTH=inches(20);
 LID_LENGTH=inches(30.5);

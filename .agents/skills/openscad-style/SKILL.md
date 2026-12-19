@@ -13,6 +13,10 @@ description: Personal OpenSCAD style and standards. Use whenever writing, modify
 - Use LF line endings for source and text files, enforced by `.gitattributes`.
 - Keep `.scad` files non-executable; reserve executable permissions for runnable scripts.
 
+## Shared utilities
+
+- Keep reusable OpenSCAD geometry and helpers in `utils/`.
+
 ## Import paths
 
 - Write `use` and `include` paths relative to the SCAD file containing them, using forward slashes.

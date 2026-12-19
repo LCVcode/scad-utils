@@ -1,8 +1,8 @@
-use <../../scad-utils/list.scad>;
-use <../../scad-utils/modifiers.scad>;
-use <../../scad-utils/shapes.scad>;
-use <../../scad-utils/sketch.scad>;
-use <../../scad-utils/bolts-and-screws.scad>;
+use <../../utils/list.scad>;
+use <../../utils/modifiers.scad>;
+use <../../utils/shapes.scad>;
+use <../../utils/sketch.scad>;
+use <../../utils/bolts-and-screws.scad>;
 use <../../utils/nuts.scad>;
 
 $fn = $preview ? 16 : 128;

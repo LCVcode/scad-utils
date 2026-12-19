@@ -5,9 +5,9 @@ Authon: Connor Chamberlain
 Date:   2024 July 7
 */
 
-use <../scad-utils/scale.scad>
-use <../scad-utils/lumber.scad>
-use <../scad-utils/modifiers.scad>
+use <../utils/scale.scad>
+use <../utils/lumber.scad>
+use <../utils/modifiers.scad>
 
 $fn = $preview ? 16 : 64;
 

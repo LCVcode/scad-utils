@@ -1,4 +1,4 @@
-use <scad-utils/scale.scad>
+use <utils/scale.scad>
 
 $fn = $preview ? 16 : 128;
 

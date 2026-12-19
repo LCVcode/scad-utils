@@ -1,4 +1,4 @@
-use <../scad-utils/shapes.scad>
+use <shapes.scad>
 
 $fn = $preview ? 16 : 32;
 

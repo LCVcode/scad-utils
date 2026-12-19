@@ -1,5 +1,5 @@
-use <../scad-utils/round-poly.scad>
-use <../scad-utils/modifiers.scad>
+use <../utils/round-poly.scad>
+use <../utils/modifiers.scad>
 
 // Global fixed parameters
 T = 0.5;

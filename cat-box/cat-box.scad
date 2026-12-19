@@ -1,5 +1,5 @@
 include <materials.scad>
-use <../scad-utils/modifiers.scad>
+use <../utils/modifiers.scad>
 
 // Render controls
 RENDER_FRONT = false;

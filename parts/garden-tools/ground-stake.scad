@@ -1,5 +1,5 @@
-use <../../scad-utils/sketch.scad>;
-use <../../scad-utils/list.scad>;
+use <../../utils/sketch.scad>;
+use <../../utils/list.scad>;
 
 $fn = $preview ? 16 : 128;
 

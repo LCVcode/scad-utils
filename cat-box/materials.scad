@@ -1,6 +1,6 @@
-use <../scad-utils/lumber.scad>
-use <../scad-utils/modifiers.scad>
-use <../scad-utils/scale.scad>
+use <../utils/lumber.scad>
+use <../utils/modifiers.scad>
+use <../utils/scale.scad>
 
 $fn = $preview ? 16 : 128;
 

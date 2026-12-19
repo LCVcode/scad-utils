@@ -1,5 +1,5 @@
-use <../scad-utils/modifiers.scad>
-use <../scad-utils/shapes.scad>
+use <../utils/modifiers.scad>
+use <../utils/shapes.scad>
 
 $fn = $preview ? 16 : 128;
 

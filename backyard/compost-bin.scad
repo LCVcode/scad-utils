@@ -1,6 +1,6 @@
-use <../scad-utils/modifiers.scad>
-use <../scad-utils/lumber.scad>
-use <../scad-utils/scale.scad>
+use <../utils/modifiers.scad>
+use <../utils/lumber.scad>
+use <../utils/scale.scad>
 
 // General parameters (feet)
 HEIGHT = 3;
