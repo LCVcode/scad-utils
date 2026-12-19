@@ -3,6 +3,11 @@ name: openscad-style
 description: Personal OpenSCAD style and standards. Use whenever writing, modifying, reviewing, debugging, or otherwise working with OpenSCAD (.scad) files.
 ---
 
+## Import paths
+
+- Write `use` and `include` paths relative to the SCAD file containing them, using forward slashes.
+- Do not rely on the working directory or configured library search paths for repository-local imports. Update affected imports when moving files.
+
 ## Render resolution
 
 - Use `$fn = $preview ? 16 : 128;` near the top for native curved geometry; adjust counts to the model's scale, fit requirements, and rendering cost.

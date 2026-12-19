@@ -1,5 +1,5 @@
-use <../../utils/circles.scad>
-use <../../utils/pvc.scad>
+use <../utils/circles.scad>
+use <../utils/pvc.scad>
 
 $fn = $preview ? 16 : 128;
 
