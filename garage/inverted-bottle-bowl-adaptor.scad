@@ -6,13 +6,19 @@ $fn = $preview ? 64 : 256;
 // Peg measurements
 R_PEG = 31.48/2;  // Radius of the peg built into the bowl
 
+D_PEG_BASE = 32;
+D_PEG_TOP = 27.4;
+PEG_HEIGHT = 50;
+PEG_HOLDER_THICKNESS = 5;
+
 // Bottle neck measurements
 R_NECK = 28.8/2; // Radius of the bottle neck
+
 
 // === PARAMETERS ===
 // Neck holder
 H_NECK = 45; // Height of the neck holder
-T_NECK = 10; // Thickness of the neck holder walls
+T_NECK =  7; // Thickness of the neck holder walls
 
 // Peg holder
 T_PEG = 8; // Thickness of the peg holder walls
@@ -45,7 +51,7 @@ module base_body() {
       translate([PEG_OFFSET, 0, 0])
       circle(r=R_NECK + T_NECK);
     }    
-    circle(r=R_PEG + 3);
+    circle(d=D_PEG_BASE + 1);
   }
 }
 
@@ -108,3 +114,20 @@ module bowl_bottle_holder() {
   }  
 }
 bowl_bottle_holder();
+
+module neck_tester() {
+  linear_extrude(3.5)
+  union() {
+  difference() {
+    circle(r=D_PEG_BASE/2 + PEG_HOLDER_THICKNESS);
+    circle(r=D_PEG_BASE/2);
+  }
+
+  translate([3 * D_PEG_BASE/2, 0, 0])
+  difference() {
+    circle(r=D_PEG_TOP/2 + PEG_HOLDER_THICKNESS);
+    circle(r=D_PEG_TOP/2);
+  }
+  }
+}
+// neck_tester();
