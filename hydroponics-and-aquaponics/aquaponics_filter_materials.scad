@@ -1,7 +1,7 @@
 use <../../utils/circles.scad>
 use <../../utils/pvc.scad>
 
-$fn=60;
+$fn = $preview ? 16 : 128;
 
 INCH_TO_MM = 25.4;
 

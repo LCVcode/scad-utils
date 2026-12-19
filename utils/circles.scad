@@ -1,4 +1,4 @@
-$fn=90;
+$fn = $preview ? 16 : 128;
 
 module ring(outer_radius, inner_radius, center=true) {
     difference() {

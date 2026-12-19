@@ -1,7 +1,7 @@
 use <../utils/rounded_throughhole.scad>
 use <../utils/circular_fillet.scad>
 
-$fn=180;
+$fn = $preview ? 16 : 180;
 
 module _drain_holes (radius, spacing, fillet, length, n=4) {
     // Variable cleanup

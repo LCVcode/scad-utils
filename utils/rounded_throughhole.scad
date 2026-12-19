@@ -1,6 +1,6 @@
 use <circular_fillet.scad>
 
-$fn = 120;
+$fn = $preview ? 16 : 128;
 
 module through_hole(hole_length, hole_radius, fillet_radius, void=1) {
     // Variable cleanup

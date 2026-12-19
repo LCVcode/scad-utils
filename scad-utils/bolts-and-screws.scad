@@ -1,4 +1,4 @@
-$fn=15;
+$fn = $preview ? 16 : 128;
 
 // 8-32 x 2in machine screw
 // Phillips oval head

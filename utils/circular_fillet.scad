@@ -1,4 +1,4 @@
-$fn=100;
+$fn = $preview ? 16 : 128;
 
 module circular_fillet(fillet_radius, pipe_radius) {
     rotate_extrude()

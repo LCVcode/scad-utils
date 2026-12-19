@@ -1,4 +1,4 @@
-$fn=270;
+$fn = $preview ? 16 : 270;
 
 TOL=0.33;
 ACRYLIC_THICKNESS=5.5;

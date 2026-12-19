@@ -1,4 +1,4 @@
-$fn=125;
+$fn = $preview ? 16 : 128;
 
 inner_diameter = 31.21;
 outer_diameter = 35.6;

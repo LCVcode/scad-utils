@@ -1,6 +1,6 @@
 use <scad-utils/round-poly.scad>
 
-$fn=180;
+$fn = $preview ? 16 : 180;
 
 TOL = 0.2;
 

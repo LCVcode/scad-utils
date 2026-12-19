@@ -1,6 +1,6 @@
 use <../../scad-utils/round-poly.scad>
 
-$fn=60;
+$fn = $preview ? 16 : 128;
 
 // Constants
 CAP_HEIGHT = 59.4;

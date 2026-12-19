@@ -1,5 +1,7 @@
 use <circles.scad>
 
+$fn = $preview ? 16 : 128;
+
 INCH_TO_MM = 25.4;
 TOL = 0.1;
 

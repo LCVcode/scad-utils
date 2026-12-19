@@ -1,7 +1,7 @@
 use <../../scad-utils/sketch.scad>;
 use <../../scad-utils/list.scad>;
 
-$fn=100;
+$fn = $preview ? 16 : 128;
 
 function rounded_edge(angle=90, radius=1) = reverse(transform_2D(scale_factor=radius, translation=[-radius, -radius], points=arc(angle=angle)));
 

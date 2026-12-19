@@ -1,5 +1,5 @@
 use <../../utils/pvc.scad>
-$fn=360;
+$fn = $preview ? 16 : 360;
 
 C_L=1.1; // PVC pipe connector length (inches)
 C_T=0.1; // PVC pipe connector thickness (inches)

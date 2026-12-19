@@ -2,7 +2,7 @@ use <../scad-utils/modifiers.scad>
 use <../scad-utils/lumber.scad>
 use <compost_bin.scad>
 
-$fn=45;
+$fn = $preview ? 16 : 128;
 
 // Ground
 color("DarkOliveGreen")

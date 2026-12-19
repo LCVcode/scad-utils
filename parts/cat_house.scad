@@ -1,4 +1,4 @@
-$fn=120;
+$fn = $preview ? 16 : 128;
 
 // Material parameters
 T_FOAM = 2;         // Thickness of foam insulation board

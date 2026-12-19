@@ -1,6 +1,6 @@
 use <../scad-utils/shapes.scad>
 
-$fn=30;
+$fn = $preview ? 16 : 32;
 
 module nut_8_32() {
     linear_extrude(3.2)

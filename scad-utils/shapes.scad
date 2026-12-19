@@ -1,6 +1,8 @@
 use <sketch.scad>
 use <util.scad>
 
+$fn = $preview ? 16 : 128;
+
 // A 2D sketch of a regular hexagon
 module hexagon(height) {
     r = height * sqrt(3) / 3;

@@ -5,7 +5,7 @@ use <../../scad-utils/sketch.scad>;
 use <../../scad-utils/bolts-and-screws.scad>;
 use <../../utils/nuts.scad>;
 
-$fn=30;
+$fn = $preview ? 16 : 128;
 
 // Handle parameters
 handleHeight = 25.3 * 3.8;

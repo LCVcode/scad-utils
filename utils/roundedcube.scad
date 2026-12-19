@@ -1,7 +1,6 @@
 // More information: https://danielupshaw.com/openscad-rounded-corners/
 
-// Set to 0.01 for higher definition curves (renders slower)
-$fs = 0.15;
+$fn = $preview ? 16 : 128;
 
 module roundedcube(size = [1, 1, 1], center = false, radius = 0.5, apply_to = "all") {
 	// If single value, convert to [x, y, z] vector

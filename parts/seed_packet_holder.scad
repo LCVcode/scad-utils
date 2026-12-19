@@ -1,4 +1,4 @@
-$fn=45;
+$fn = $preview ? 16 : 128;
 
 // Packet parameters
 PACKET_WIDTH = 82;

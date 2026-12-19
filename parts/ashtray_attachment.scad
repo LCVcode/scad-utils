@@ -1,6 +1,6 @@
 use <../utils/circles.scad>;
 
-$fn = 90;
+$fn = $preview ? 16 : 128;
 
 ID = 102.31;
 OD = 116.16;

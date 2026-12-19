@@ -1,4 +1,4 @@
-$fn=180;
+$fn = $preview ? 16 : 180;
 
 PIPE_OD = 26.67;
 THICKNESS=2.75;

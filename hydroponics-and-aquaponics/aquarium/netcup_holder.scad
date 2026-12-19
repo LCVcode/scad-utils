@@ -1,4 +1,4 @@
-$fn=180;
+$fn = $preview ? 16 : 180;
 
 TOE_SPACING = 10;
 TOE_THICKNESS = 7;

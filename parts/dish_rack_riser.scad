@@ -1,4 +1,4 @@
-$fn=180;
+$fn = $preview ? 16 : 180;
 
 // Parameters
 LIFT = 21; // Lift distance
