@@ -8,6 +8,11 @@ description: Personal OpenSCAD style and standards. Use whenever writing, modify
 - Use lowercase kebab-case for file and directory names: hyphens, not underscores, spaces, or special characters. Preserve conventional names such as `README.md` and `SKILL.md`.
 - Update imports and other path references when renaming; this convention applies to paths, not OpenSCAD identifiers.
 
+## File hygiene
+
+- Use LF line endings for source and text files, enforced by `.gitattributes`.
+- Keep `.scad` files non-executable; reserve executable permissions for runnable scripts.
+
 ## Import paths
 
 - Write `use` and `include` paths relative to the SCAD file containing them, using forward slashes.
