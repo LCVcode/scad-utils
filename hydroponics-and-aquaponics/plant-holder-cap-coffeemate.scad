@@ -1,5 +1,5 @@
-use <../utils/rounded_throughhole.scad>
-use <../utils/circular_fillet.scad>
+use <../utils/rounded-throughhole.scad>
+use <../utils/circular-fillet.scad>
 
 $fn = $preview ? 16 : 180;
 
