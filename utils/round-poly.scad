@@ -35,19 +35,33 @@ function amend_point_list(points) = (
 );
 
 /**
- * Validates a list of (x, y, r) points to ensure that adjacent radii do not overlap the length of their corresponding line segments.
- * 
- * @param points List of points formatted as [[x1, y1, r1], [x2, y2, r2], ...].
- * @return Boolean value indicating whether the list of points is valid.
+ * Checks that adjacent rounds fit along each edge. Exact contact is allowed;
+ * a small numerical tolerance avoids rejecting contact due to floating point.
+ *
+ * @param points Augmented [x, y, radius, tangent_distance, turn_angle] points.
+ * @return True for a valid path; overlapping rounds assert with edge details.
  */
-function validate_poly_path(points, index=0) = 
-    let(A = points[index],
-        B = points[(index+1) % len(points)],
-        dist = is_undef(A) || is_undef(B) ? 0 : norm_2D(B - A))
-    index == len(points) ? true : (
-        is_undef(A) || is_undef(B) || points[index][2] < 0 ? false : (
-        dist <= (A[3] + B[3]) ? false : validate_poly_path(points, index + 1)
-    ));
+function validate_poly_path(points, index=0) =
+    index == len(points) ? true :
+    let(
+        next_index = (index + 1) % len(points),
+        A = points[index],
+        B = points[next_index]
+    )
+    is_undef(A) || is_undef(B) || A[2] < 0 ? false :
+    let(
+        edge_length = norm_2D(B - A),
+        required_length = A[3] + B[3],
+        tolerance = 1e-9 * max(1, edge_length)
+    )
+    assert(edge_length > 0,
+        str("rounded_polygon: zero-length edge ", index, " -> ", next_index))
+    assert(required_length <= edge_length + tolerance,
+        str("rounded_polygon: rounds overlap on edge ", index, " -> ", next_index,
+            "; available length = ", edge_length,
+            "; tangent distances = ", A[3], " + ", B[3],
+            "; required length = ", required_length))
+    validate_poly_path(points, index + 1);
 
 
 function round_single_corner(ABC, angular_res=5) = (
