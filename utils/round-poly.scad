@@ -65,8 +65,9 @@ function round_single_corner(ABC, angular_res=5) = (
       center = ABC[1] - L*X + sig*r*Y,
       alpha = normalize_angle(atan2(X[1], X[0])),
       beta = normalize_angle(atan2(BC[1], BC[0])),
-      n = ceil(theta/angular_res),
-      step = (theta < 180) ? theta / n : (360 - theta) / n
+      sweep = (theta < 180) ? theta : (360 - theta),
+      n = ceil(sweep/angular_res),
+      step = sweep / n
     )
     (normalize_angle(beta - alpha) > 0)
     ? [for (i=[0:n]) let(angle=alpha + sig*i*step - 90) center + [r * cos(angle), r * sin(angle)]]
