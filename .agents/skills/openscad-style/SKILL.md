@@ -29,6 +29,11 @@ description: Personal OpenSCAD style and standards. Use whenever writing, modify
 - Do not rely on the working directory or configured library search paths for repository-local imports. Update affected imports when moving files.
 - Run `python3 validate-imports.py` after changing imports or moving SCAD files; fix all reported paths before committing.
 
+## Rounded profiles
+
+- Use `rounded_polygon()` from `utils/round-poly.scad` with `[x, y, radius]` vertices; do not repeat the first vertex at the end.
+- Allow exactly touching rounds and straight-through vertices; reject overlaps, duplicate consecutive vertices, and reversals clearly rather than silently changing radii. Self-intersections remain unsupported.
+
 ## Render resolution
 
 - Use `$fn = $preview ? 16 : 128;` near the top for native curved geometry; adjust counts to the model's scale, fit requirements, and rendering cost.
