@@ -1,4 +1,4 @@
-use <../utils/circles.scad>;
+use <circles.scad>;
 
 $fn = $preview ? 16 : 128;
 

@@ -15,7 +15,7 @@ description: Personal OpenSCAD style and standards. Use whenever writing, modify
 
 ## Shared utilities
 
-- Keep reusable OpenSCAD geometry and helpers in `utils/`.
+- Keep reusable OpenSCAD geometry and helpers in `utils/`; reuse one canonical implementation instead of duplicating helpers.
 
 ## Import paths
 
