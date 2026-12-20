@@ -21,6 +21,7 @@ description: Personal OpenSCAD style and standards. Use whenever writing, modify
 
 - Write `use` and `include` paths relative to the SCAD file containing them, using forward slashes.
 - Do not rely on the working directory or configured library search paths for repository-local imports. Update affected imports when moving files.
+- Run `python3 validate-imports.py` after changing imports or moving SCAD files; fix all reported paths before committing.
 
 ## Render resolution
 
