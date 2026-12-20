@@ -35,7 +35,7 @@ module cap() {
 
   translate([0, 0, CAP_GRIP_THICKNESS])
   rotate_extrude(angle=360, convexity=2)
-  round_poly([
+  rounded_polygon([
       [x1, y1,  0],
       [x2, y1,  0],
       [x2, y2, r1],

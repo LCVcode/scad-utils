@@ -12,7 +12,7 @@ module lumber(width, height, length, radius, center=true) {
   radius = inches(radius);
   length = feet(length);
   linear_extrude(length, center=center)
-  round_poly(
+  rounded_polygon(
   [
     [-x, -y, radius],
     [ x, -y, radius],

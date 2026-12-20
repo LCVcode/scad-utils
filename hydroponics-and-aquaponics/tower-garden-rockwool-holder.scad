@@ -21,7 +21,7 @@ WOOL_TOL = 0.5;
 SMALL_WOOL_CUBE_WIDTH = inches(1);
 
 /*
-  round_poly([
+  rounded_polygon([
     [0, 0, PEG_RADIUS],
     [x, 0, PEG_RADIUS],
     [x, y, PEG_RADIUS],
@@ -42,7 +42,7 @@ module plug_profile() {
   r2 = 2 * x3 / 3;
   r3 =  x3 / 3 - 1;
 
-  round_poly([
+  rounded_polygon([
     [x1, y1,  0],
     [x2, y1, r1],
     [x2, y2,  0],

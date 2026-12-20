@@ -31,13 +31,13 @@ module pot_profile(size, radius) {
   x2 = x1 - 2* THICKNESS;
   
   difference() {
-    round_poly([
+    rounded_polygon([
       [ x1/2,  x1/2, radius],
       [-x1/2,  x1/2, radius],
       [-x1/2, -x1/2, radius],
       [ x1/2, -x1/2, radius],
     ]);
-    round_poly([
+    rounded_polygon([
       [ x2/2,  x2/2, radius - THICKNESS],
       [-x2/2,  x2/2, radius - THICKNESS],
       [-x2/2, -x2/2, radius - THICKNESS],

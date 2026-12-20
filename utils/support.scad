@@ -6,7 +6,7 @@ support_thickness = 4;
 
 module support_nub() {
     rotate_extrude()
-    round_poly([
+    rounded_polygon([
         [0, 0, 0],
         [support_thickness/2, 0, 0],
         [0, support_thickness, 0]
@@ -17,7 +17,7 @@ module triangle_support(width, height) {
     rotate([90, 0, 0]) {
         // Main triangle
         linear_extrude(support_thickness, center=true)
-        round_poly([
+        rounded_polygon([
             [    0,      0, 1],
             [width, height, 1],
             [width,      0, 9],

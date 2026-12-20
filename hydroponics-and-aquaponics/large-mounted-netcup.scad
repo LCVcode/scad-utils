@@ -35,7 +35,7 @@ assert(SUP_RADIUS < SUP_THICKNESS/2 - TOL);
 
 module main_cup() {
     rotate_extrude()
-    round_poly([
+    rounded_polygon([
         [0, -BELOW_LID_DEPTH, 0],
         [TAPER_RADIUS, -BELOW_LID_DEPTH, TAPER_RADIUS],
         [CUP_RADIUS, -CUP_THICKNESS, CUP_RADIUS],
@@ -59,7 +59,7 @@ module side_holes(hole_count, layer_count) {
     for (j=[0:layer_count-1]) { translate([0, 0, -1.8*j*DIAMOND_WIDTH])
     for (i=[0, 1]) {
         rotate([0, 0, 360/(2*hole_count) * i]) translate([0, 0, -(i+0.5)*0.9*DIAMOND_WIDTH]) rotate_array(hole_count) rotate([90, 0, 0]) linear_extrude(CUP_ID)
-        round_poly([
+        rounded_polygon([
             [0,  x, DIAMOND_RADIUS],
             [ x, 0, DIAMOND_RADIUS],
             [0, -x, DIAMOND_RADIUS],
@@ -88,7 +88,7 @@ module support() {
     linear_extrude(SUP_THICKNESS, center=true)
     square([SUP_HEIGHT, SUP_WIDTH]);
     translate([0, r, 0]) rotate_extrude() copy_mirror_y()
-    round_poly([
+    rounded_polygon([
         [-r, 0, 0],
         [-r, SUP_THICKNESS/2, SUP_RADIUS],
         [-r - SUP_RADIUS - TOL, SUP_THICKNESS/2, 0],
@@ -132,7 +132,7 @@ module fine_mesh_insert() {
   ];
   
   difference() {
-    rotate_extrude() round_poly(path);
+    rotate_extrude() rounded_polygon(path);
     
     for (ring = [[0, 1, 0], [1.3*d, 5, 0], [2.5*d, 10, 18], [3.7*d, 15, 0], [CUP_RADIUS - d - thickness, 20, 0]]) {
       step = 360 / ring[1];

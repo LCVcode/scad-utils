@@ -64,7 +64,7 @@ module funnel_guide() {
   y4 = y3 + tan(guide_angle) * (guide_thickness + guide_lip_width);
   
   rotate_extrude()
-  round_poly([
+  rounded_polygon([
     [x1, y1, 0.5],
     [x2, y2, 0  ],
     [x2,  0, 1  ],
@@ -93,7 +93,7 @@ module funnel(depth) {
   r3 = funnel_lip_width - r1 - 0.1;
 
   rotate_extrude()
-  round_poly([
+  rounded_polygon([
     [x1, y1, r1/3],
     [x2, y2, r3],
     [x2, y4, r2],
@@ -112,7 +112,7 @@ module plunger() {
   x1 = x2 - funnel_lip_width;
   
   rotate_extrude()
-  round_poly([
+  rounded_polygon([
     [ 0,  0,  0],
     [x1,  0, x1/2],
     [x2, y1, x1/2],

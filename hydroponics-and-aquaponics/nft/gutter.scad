@@ -180,8 +180,8 @@ module outflowFunnel() {
 
 module outflowPin(diameter, length, cap_width, cap_depth, tolerance, curvature) {
   
-  r = 2;  // Radius used for round_poly
-  iota = 0.001; // A small value used to prevent radii overlaps in round_poly
+  r = 2;  // Radius used for rounded_polygon
+  iota = 0.001; // A small value used to prevent radii overlaps in rounded_polygon
   
   d = max(diameter, 2*r + iota);      // Pin diameter
   l = max(length, 2*r + iota);        // Pin length
@@ -189,7 +189,7 @@ module outflowPin(diameter, length, cap_width, cap_depth, tolerance, curvature) 
   w = max(cap_width/2, d/2 + 2*r + iota); // Cap width
   
   rotate_extrude()
-  round_poly([
+  rounded_polygon([
     [  0,   0, 0],
     [d/2,   0, r],
     [d/2,   l, 1],
@@ -210,7 +210,7 @@ module outflowDrain(inflow_od, outflow_od, length) {
   dy = sin(theta);
 
   rotate_extrude()
-  round_poly([
+  rounded_polygon([
     [x, 0, r],
     [x + t*dy, -t*dx, r],
     [x + t*dy + l*dx, -t*dx + l*dy, r],

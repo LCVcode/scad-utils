@@ -77,7 +77,7 @@ module _riser_neck_positive() {
   
   rotate([90, 0, 0])
   linear_extrude(FOOT_SIZE + 2 * NECK_THICKNESS, center=true)
-  round_poly([
+  rounded_polygon([
     [  x,  y,  r],
     [  x,  0,  0],
     [ -x,  0,  0],

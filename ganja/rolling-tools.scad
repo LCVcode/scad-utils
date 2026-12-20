@@ -39,7 +39,7 @@ module funnel() {
     r2 = min(FunnelTopHeight, FunnelBottomHeight);
 
     rotate_extrude()
-    round_poly([
+    rounded_polygon([
             [x1, y1, 2*r1],
             [x2, y2, r2],
             [x3, y3, r1],
@@ -60,7 +60,7 @@ module poker() {
 
     translate([0, 0, -30])
     rotate_extrude()
-    round_poly([
+    rounded_polygon([
             [0, 0, 0],
             [0, y, 0],
             [x, y, x/2],
@@ -81,7 +81,7 @@ module tray_profile() {
     r2 = TrayThickness/2 - tolerance;
     r3 = r1 + TrayThickness;
 
-    round_poly([
+    rounded_polygon([
         [  0,  0,  0],
         [ x1,  0, r1],
         [ x1, y1, r2],
@@ -125,7 +125,7 @@ module tray() {
     r3 = TrayCurvature - tolerance;
 
     rotate_extrude()
-    round_poly([
+    rounded_polygon([
             [  0, y1,  0],
             [ x1, y1, r1],
             [ x2, y2, r2],

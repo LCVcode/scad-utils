@@ -23,7 +23,7 @@ module slit_profile() {
   y3 = y2 + 2*r + T;
   
   copy_mirror_x()
-  round_poly([
+  rounded_polygon([
   [x1, y1, r],
   [x1,  0, r],
   [x2,  0, r],
@@ -49,7 +49,7 @@ module jig_front_profile() {
   r = min(tool_width / 4, border + slit_depth/2 - iota);
   
   copy_mirror_x()
-  round_poly([
+  rounded_polygon([
   [ 0, y1, 0],
   [x1, y1, r],
   [x1, y2, r],
@@ -66,7 +66,7 @@ module jig_side_profile() {
   r2 = border / 3 - iota;
   
   copy_mirror_x()
-  round_poly([
+  rounded_polygon([
   [ 0,  T,  0],
   [x1,  T, r1],
   [x1, y1, r2],

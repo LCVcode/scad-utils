@@ -125,7 +125,7 @@ module cup2(inner_radius, thickness, height, ratio, hole_count) {
   difference() {
     // Cup profile
     rotate_extrude()
-    round_poly([
+    rounded_polygon([
     [x1, y1, thickness/2 - 0.1],
     [x1, y2, thickness/4 - 0.1],
     [x2, y2, 0],
@@ -177,7 +177,7 @@ module riser() {
   r = min((x - 1) / 2, 2);
   rotate_extrude()
   translate([MISTER_DIAMETER/2, 0, 0])
-  round_poly([
+  rounded_polygon([
   [ 0,  y, r],
   [ 0, -y, r],
   [-x, -y, r],

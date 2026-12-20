@@ -3,6 +3,12 @@ name: openscad-style
 description: Personal OpenSCAD style and standards. Use whenever writing, modifying, reviewing, debugging, or otherwise working with OpenSCAD (.scad) files.
 ---
 
+## Part design
+
+- Use simple primitives when they are an extremely obvious fit; otherwise prefer profile-first modeling: define 2D profiles, then extrude, revolve, scale, and transform them into objects.
+- Before variable-intensive geometry, especially polygons, define named intermediate coordinates such as `x1`, `x2`, `y1`, and `y2`. Write point lists as simple coordinate tuples like `[[x1, y1], [x2, y1], [x2, y2]]`; keep calculations out of nested lists.
+- Favor 3D-printable designs that minimize support material; consider print orientation and avoid steep, unsupported overhangs. Use this preference to interpret design decisions, while letting the user guide part-specific tradeoffs.
+
 ## File and directory names
 
 - Use lowercase kebab-case for file and directory names: hyphens, not underscores, spaces, or special characters. Preserve conventional names such as `README.md` and `SKILL.md`.

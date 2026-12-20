@@ -22,7 +22,7 @@ module bottom_bender() {
     r2 = (wall_thickness - tolerance)/2;
 
     rotate_extrude()
-    round_poly([
+    rounded_polygon([
         [ 0,  0,  0],
         [ 0, y1,  0],
         [x1, y1, r1],
@@ -40,7 +40,7 @@ module top_bender() {
     r  = (wall_thickness - tolerance)/2;
 
     rotate_extrude()
-    round_poly([
+    rounded_polygon([
         [x1, 0, r],
         [x1, y, r],
         [x2, y, r],

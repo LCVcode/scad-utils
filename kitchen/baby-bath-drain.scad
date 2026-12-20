@@ -17,7 +17,7 @@ CURVE = THICKNESS/2 - 0.01;
 rotate_extrude()
 translate([-R+THICKNESS, 0, 0])
 rotate([0, 0, 90])
-round_poly([
+rounded_polygon([
   [0, THICKNESS, 0],
   [0, THICKNESS + FLANGE_LENGTH, CURVE],
   [THICKNESS, THICKNESS + FLANGE_LENGTH, CURVE],

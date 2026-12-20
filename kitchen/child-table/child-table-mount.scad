@@ -36,7 +36,7 @@ function hook_profile() = let (
 ];
 
 module hook() {
-  round_poly(hook_profile());
+  rounded_polygon(hook_profile());
 }
 
 hook();

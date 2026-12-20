@@ -20,7 +20,7 @@ y2 = SHELF_WIDTH + LIP_THICKNESS;
 y3 = SHELF_WIDTH;
 
 rotate_extrude(angle=360, convexity=2)
-round_poly([
+rounded_polygon([
     [x1, 0, 0],
     [x1,y1, 0.5],
     [x2,y1, 0.5],

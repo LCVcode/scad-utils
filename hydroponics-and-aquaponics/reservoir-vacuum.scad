@@ -43,7 +43,7 @@ module air_lift_pump_neck_profile() {
   r1 = (x2 - x1) * 0.67;
   r2 = PVC_NECK_T * 0.67;
   
-  round_poly([
+  rounded_polygon([
   [ x1, y3,  0],
   [ x1, y1,  0],
   [ x2, y1, r1],
@@ -75,7 +75,7 @@ module air_lift_pump_body_profile() {
   
   r = CHAMBER_H / 3;
   
-  round_poly([
+  rounded_polygon([
   [  0, y1, 0],
   [  0,  0, 0],
   [ x3,  0, r],

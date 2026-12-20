@@ -31,7 +31,7 @@ module side_profile() {
     r2 = bracket_thickness - tolerance;
 
     copy_mirror_x()
-    round_poly([
+    rounded_polygon([
         [              0,                y1,                      0],
         [             x1,                y1, r1 + bracket_thickness],
         [             x1, bracket_thickness,                     r2],

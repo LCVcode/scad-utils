@@ -15,7 +15,7 @@ module desk_cup(screw_shaft_diameter, screw_head_diameter, screw_head_height, cu
   h_cup = cup_height;
   
   rotate_extrude()
-  round_poly([
+  rounded_polygon([
     [r_shaft, 0, 0],
     [r_shaft, h_shaft, 0],
     [r_head, h_shaft, 0],

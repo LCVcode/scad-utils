@@ -40,7 +40,7 @@ Arguments:
 module bracket_front_profile(bh, bw, hd, hy, st) {
     difference() {
         copy_mirror_x()
-        round_poly([
+        rounded_polygon([
             [        0,                0,                      0],
             [        0,               bh,                      0],
             [hd/2 + st,               bh,      st + hd/2 - 0.001],
@@ -62,7 +62,7 @@ Arguments:
     r:  curvature (mm)
 */
 module bracket_top_profile(bw, bt, r) {
-    round_poly([
+    rounded_polygon([
         [-bw/2,  bt/2, r],
         [ bw/2,  bt/2, r],
         [ bw/2, -bt/2, r],
