@@ -1,4 +1,4 @@
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 
 
 $fn = $preview ? 16 : 256;
@@ -35,7 +35,7 @@ module cap() {
 
   translate([0, 0, CAP_GRIP_THICKNESS])
   rotate_extrude(angle=360, convexity=2)
-  rounded_polygon([
+  polygon(curved_path_points([
       [x1, y1,  0],
       [x2, y1,  0],
       [x2, y2, r1],
@@ -44,6 +44,6 @@ module cap() {
       [x4, y5, r2],
       [x4, y6, r3],
       [x1, y6,  0],
-  ]);
+  ]));
 }
 cap();

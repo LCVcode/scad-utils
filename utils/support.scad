@@ -1,4 +1,4 @@
-use <round-poly.scad>
+use <paths.scad>
 
 $fn = $preview ? 15 : 180; 
 
@@ -6,22 +6,22 @@ support_thickness = 4;
 
 module support_nub() {
     rotate_extrude()
-    rounded_polygon([
+    polygon(curved_path_points([
         [0, 0, 0],
         [support_thickness/2, 0, 0],
         [0, support_thickness, 0]
-    ]);
+    ]));
 }
 
 module triangle_support(width, height) {
     rotate([90, 0, 0]) {
         // Main triangle
         linear_extrude(support_thickness, center=true)
-        rounded_polygon([
+        polygon(curved_path_points([
             [    0,      0, 1],
             [width, height, 1],
             [width,      0, 9],
-        ]);
+        ]));
 
         // CaLculations for nubs
         length = sqrt(width^2 + height^2);

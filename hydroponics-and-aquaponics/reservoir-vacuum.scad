@@ -1,5 +1,5 @@
 use <../utils/scale.scad>
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 
 $fn = $preview ? 16 : 128;
 
@@ -43,7 +43,7 @@ module air_lift_pump_neck_profile() {
   r1 = (x2 - x1) * 0.67;
   r2 = PVC_NECK_T * 0.67;
   
-  rounded_polygon([
+  polygon(curved_path_points([
   [ x1, y3,  0],
   [ x1, y1,  0],
   [ x2, y1, r1],
@@ -52,7 +52,7 @@ module air_lift_pump_neck_profile() {
   [ x3, y2, r2],
   [ x4, y2,  0],
   [ x4, y3,  0],
-  ]);
+  ]));
 }
 
 
@@ -75,7 +75,7 @@ module air_lift_pump_body_profile() {
   
   r = CHAMBER_H / 3;
   
-  rounded_polygon([
+  polygon(curved_path_points([
   [  0, y1, 0],
   [  0,  0, 0],
   [ x3,  0, r],
@@ -84,7 +84,7 @@ module air_lift_pump_body_profile() {
   [ x2, y3, 0],
   [ x4, y2, r],
   [ x4, y1, 0],
-  ]);
+  ]));
 }
 
 module air_lift_pump_body() {

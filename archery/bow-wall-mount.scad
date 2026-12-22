@@ -1,4 +1,4 @@
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 
 module mount_profile() {
 }

@@ -1,5 +1,5 @@
 use <../utils/modifiers.scad>
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 $fn = $preview ? 16 : 120;
 
 // Socket parameters
@@ -125,14 +125,14 @@ module cup2(inner_radius, thickness, height, ratio, hole_count) {
   difference() {
     // Cup profile
     rotate_extrude()
-    rounded_polygon([
+    polygon(curved_path_points([
     [x1, y1, thickness/2 - 0.1],
     [x1, y2, thickness/4 - 0.1],
     [x2, y2, 0],
     [x2, y3, thickness - 0.1],
     [x3, y3, 0],
     [x3, y1, thickness - 0.1],
-    ]);
+    ]));
     
     // Holes for water flow
     rotate([0, 0, 60])
@@ -177,11 +177,11 @@ module riser() {
   r = min((x - 1) / 2, 2);
   rotate_extrude()
   translate([MISTER_DIAMETER/2, 0, 0])
-  rounded_polygon([
+  polygon(curved_path_points([
   [ 0,  y, r],
   [ 0, -y, r],
   [-x, -y, r],
   [-x,  y, r],
-  ]);
+  ]));
 }
 !riser();

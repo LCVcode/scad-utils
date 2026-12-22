@@ -1,4 +1,4 @@
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 
 $fn = $preview ? 16 : 180;
 
@@ -15,7 +15,7 @@ module desk_cup(screw_shaft_diameter, screw_head_diameter, screw_head_height, cu
   h_cup = cup_height;
   
   rotate_extrude()
-  rounded_polygon([
+  polygon(curved_path_points([
     [r_shaft, 0, 0],
     [r_shaft, h_shaft, 0],
     [r_head, h_shaft, 0],
@@ -24,6 +24,6 @@ module desk_cup(screw_shaft_diameter, screw_head_diameter, screw_head_height, cu
     [r_in, h_cup, cup_thickness/2],
     [r_out, h_cup, cup_thickness/2],
     [r_out, 0, 0]
-  ]);
+  ]));
 }
 desk_cup(screw_shaft_diameter=4.16, screw_head_diameter=8, screw_head_height=2.8, cup_inner_diameter=62, cup_thickness=5.5, cup_height=25);

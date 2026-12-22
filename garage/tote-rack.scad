@@ -1,4 +1,4 @@
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 use <../utils/scale.scad>
 use <../utils/lumber.scad>
 
@@ -22,12 +22,12 @@ module lid() {
   color("gold")
   translate([0, 0, -LID_DEPTH+0.05])
   linear_extrude(LID_DEPTH)
-  rounded_polygon([
+  polygon(curved_path_points([
     [-LID_WIDTH/2,  LID_LENGTH/2, RADIUS],
     [-LID_WIDTH/2, -LID_LENGTH/2, RADIUS],
     [ LID_WIDTH/2, -LID_LENGTH/2, RADIUS],
     [ LID_WIDTH/2,  LID_LENGTH/2, RADIUS],
-  ]);
+  ]));
 }
 
 module tote() {
@@ -37,12 +37,12 @@ module tote() {
   color("gray")
   rotate([180, 0, 0])
   linear_extrude(TOTE_HEIGHT, scale=TOTE_WIDTH_BOTTOM/TOTE_WIDTH)
-  rounded_polygon([
+  polygon(curved_path_points([
     [-TOTE_WIDTH/2,  TOTE_LENGTH/2, RADIUS],
     [-TOTE_WIDTH/2, -TOTE_LENGTH/2, RADIUS],
     [ TOTE_WIDTH/2, -TOTE_LENGTH/2, RADIUS],
     [ TOTE_WIDTH/2,  TOTE_LENGTH/2, RADIUS],
-  ]);
+  ]));
 }
 
 module tote_with_lid() {

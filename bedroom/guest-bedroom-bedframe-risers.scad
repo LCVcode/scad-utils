@@ -1,6 +1,6 @@
 use <../utils/scale.scad>
 use <../utils/modifiers.scad>
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 
 $fn = $preview ? 128 : 1024;
 
@@ -77,12 +77,12 @@ module _riser_neck_positive() {
   
   rotate([90, 0, 0])
   linear_extrude(FOOT_SIZE + 2 * NECK_THICKNESS, center=true)
-  rounded_polygon([
+  polygon(curved_path_points([
     [  x,  y,  r],
     [  x,  0,  0],
     [ -x,  0,  0],
     [ -x,  y,  r],
-  ]);
+  ]));
 }
 
 module _riser_neck_negative() {

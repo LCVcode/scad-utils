@@ -29,10 +29,12 @@ description: Personal OpenSCAD style and standards. Use whenever writing, modify
 - Do not rely on the working directory or configured library search paths for repository-local imports. Update affected imports when moving files.
 - Run `python3 validate-imports.py` after changing imports or moving SCAD files; fix all reported paths before committing.
 
-## Rounded profiles
+## Curved paths
 
-- Use `rounded_polygon()` from `utils/round-poly.scad` with `[x, y, radius]` vertices; do not repeat the first vertex at the end.
-- Allow exactly touching rounds and straight-through vertices; reject overlaps, duplicate consecutive vertices, and reversals clearly rather than silently changing radii. Self-intersections remain unsupported.
+- Use pure point-list functions from `utils/paths.scad`. Closed paths use `[x, y, radius]` throughout; open paths use `[x, y]` at both endpoints and triples internally. Closure is implicit; never repeat the first vertex.
+- Offset/reverse curved paths before sampling; use `polygon(curved_path_points(path))` only when geometry is needed. Positive offsets go left along the path; `curved_path_outline()` joins two open-path offsets with flat ends.
+- Allow exactly touching rounds, straight-through vertices, and zero-radius offset results; reject overlaps, duplicate consecutive vertices, reversals, and negative resulting radii clearly. Nonadjacent collisions and self-intersections are not checked.
+- Ordinary `path_*` counterparts use `[x, y]` vertices with an explicit `closed=false` flag. Unimplemented operations must assert with a clear "not implemented yet" message, not return placeholder geometry.
 
 ## Render resolution
 

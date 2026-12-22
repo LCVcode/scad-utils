@@ -1,4 +1,4 @@
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 use <../utils/scale.scad>
 use <../utils/modifiers.scad>
 
@@ -33,7 +33,7 @@ module pot_profile() {
         [tray_diameter/2 - pot_thickness, tray_thickness + cavity_height + pot_thickness, (tray_diameter/2 - pot_thickness) / 1.8 - TOL],
         [0, tray_thickness + cavity_height + pot_thickness, 0],
     ];
-    rounded_polygon(points);
+    polygon(curved_path_points(points));
 }
 
 module drain_hole() {
@@ -46,7 +46,7 @@ module drain_hole() {
         [0, -drain_length, 0],
     ];
     rotate_extrude()
-    rounded_polygon(points);
+    polygon(curved_path_points(points));
 }
 
 difference() {

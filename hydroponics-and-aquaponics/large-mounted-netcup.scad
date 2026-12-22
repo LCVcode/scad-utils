@@ -1,4 +1,4 @@
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 use <../utils/scale.scad>
 use <../utils/modifiers.scad>
 
@@ -35,7 +35,7 @@ assert(SUP_RADIUS < SUP_THICKNESS/2 - TOL);
 
 module main_cup() {
     rotate_extrude()
-    rounded_polygon([
+    polygon(curved_path_points([
         [0, -BELOW_LID_DEPTH, 0],
         [TAPER_RADIUS, -BELOW_LID_DEPTH, TAPER_RADIUS],
         [CUP_RADIUS, -CUP_THICKNESS, CUP_RADIUS],
@@ -44,7 +44,7 @@ module main_cup() {
         [CUP_RADIUS + CUP_THICKNESS, -CUP_THICKNESS, CUP_RADIUS + CUP_THICKNESS],
         [TAPER_RADIUS + CUP_THICKNESS, -BELOW_LID_DEPTH - CUP_THICKNESS, TAPER_RADIUS + CUP_THICKNESS],
         [0, -BELOW_LID_DEPTH - CUP_THICKNESS, 0],
-    ], resolution=$preview ? 30 : 8);
+    ], resolution=$preview ? 30 : 8));
 }
 
 module bottom_holes() {
@@ -59,12 +59,12 @@ module side_holes(hole_count, layer_count) {
     for (j=[0:layer_count-1]) { translate([0, 0, -1.8*j*DIAMOND_WIDTH])
     for (i=[0, 1]) {
         rotate([0, 0, 360/(2*hole_count) * i]) translate([0, 0, -(i+0.5)*0.9*DIAMOND_WIDTH]) rotate_array(hole_count) rotate([90, 0, 0]) linear_extrude(CUP_ID)
-        rounded_polygon([
+        polygon(curved_path_points([
             [0,  x, DIAMOND_RADIUS],
             [ x, 0, DIAMOND_RADIUS],
             [0, -x, DIAMOND_RADIUS],
             [-x, 0, DIAMOND_RADIUS],
-        ], $preview ? 24 : 8);
+        ], $preview ? 24 : 8));
     }}
 }
 
@@ -88,14 +88,14 @@ module support() {
     linear_extrude(SUP_THICKNESS, center=true)
     square([SUP_HEIGHT, SUP_WIDTH]);
     translate([0, r, 0]) rotate_extrude() copy_mirror_y()
-    rounded_polygon([
+    polygon(curved_path_points([
         [-r, 0, 0],
         [-r, SUP_THICKNESS/2, SUP_RADIUS],
         [-r - SUP_RADIUS - TOL, SUP_THICKNESS/2, 0],
         [-r -SUP_RADIUS - TOL, SUP_THICKNESS/2 + TOL, 0],
         [0, SUP_THICKNESS/2 + TOL, 0],
         [0, 0, 0],
-    ], resolution=$preview ? 24 : 8);
+    ], resolution=$preview ? 24 : 8));
     }
     
     translate([0, SUP_WIDTH - SUP_RADIUS - 10, 5])
@@ -132,7 +132,7 @@ module fine_mesh_insert() {
   ];
   
   difference() {
-    rotate_extrude() rounded_polygon(path);
+    rotate_extrude() polygon(curved_path_points(path));
     
     for (ring = [[0, 1, 0], [1.3*d, 5, 0], [2.5*d, 10, 18], [3.7*d, 15, 0], [CUP_RADIUS - d - thickness, 20, 0]]) {
       step = 360 / ring[1];

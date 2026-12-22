@@ -1,4 +1,4 @@
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 use <../utils/scale.scad>
 use <../utils/modifiers.scad>
 
@@ -39,14 +39,14 @@ module funnel() {
     r2 = min(FunnelTopHeight, FunnelBottomHeight);
 
     rotate_extrude()
-    rounded_polygon([
+    polygon(curved_path_points([
             [x1, y1, 2*r1],
             [x2, y2, r2],
             [x3, y3, r1],
             [x6, y3, 2*r1],
             [x5, y2, r2],
             [x4, y1, r1],
-    ]);
+    ]));
 }
 translate([0, 0, 30])
 funnel();
@@ -60,12 +60,12 @@ module poker() {
 
     translate([0, 0, -30])
     rotate_extrude()
-    rounded_polygon([
+    polygon(curved_path_points([
             [0, 0, 0],
             [0, y, 0],
             [x, y, x/2],
             [x, 0, x/2],
-    ]);
+    ]));
 }
 translate([0, 0, 50])
 poker();
@@ -81,14 +81,14 @@ module tray_profile() {
     r2 = TrayThickness/2 - tolerance;
     r3 = r1 + TrayThickness;
 
-    rounded_polygon([
+    polygon(curved_path_points([
         [  0,  0,  0],
         [ x1,  0, r1],
         [ x1, y1, r2],
         [ x2, y1, r2],
         [ x2, y2, r3],
         [  0, y2,  0],
-    ]);
+    ]));
 }
 
 // Tray to catch debris and hold up the butt
@@ -125,13 +125,13 @@ module tray() {
     r3 = TrayCurvature - tolerance;
 
     rotate_extrude()
-    rounded_polygon([
+    polygon(curved_path_points([
             [  0, y1,  0],
             [ x1, y1, r1],
             [ x2, y2, r2],
             [ x2,  0, r3],
             [ x3,  0,  0],
             [  0,  0,  0],
-    ]);
+    ]));
 }
 !tray();

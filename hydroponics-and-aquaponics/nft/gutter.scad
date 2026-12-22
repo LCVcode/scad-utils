@@ -1,4 +1,4 @@
-use <../../utils/round-poly.scad>
+use <../../utils/paths.scad>
 
 $fn = $preview ? 16 : 128;
 
@@ -180,8 +180,8 @@ module outflowFunnel() {
 
 module outflowPin(diameter, length, cap_width, cap_depth, tolerance, curvature) {
   
-  r = 2;  // Radius used for rounded_polygon
-  iota = 0.001; // A small value used to prevent radii overlaps in rounded_polygon
+  r = 2;  // Radius used for curved_path_points
+  iota = 0.001; // A small value used to prevent radii overlaps in curved_path_points
   
   d = max(diameter, 2*r + iota);      // Pin diameter
   l = max(length, 2*r + iota);        // Pin length
@@ -189,14 +189,14 @@ module outflowPin(diameter, length, cap_width, cap_depth, tolerance, curvature) 
   w = max(cap_width/2, d/2 + 2*r + iota); // Cap width
   
   rotate_extrude()
-  rounded_polygon([
+  polygon(curved_path_points([
     [  0,   0, 0],
     [d/2,   0, r],
     [d/2,   l, 1],
     [  w,   l, r],
     [  w, l+t, r],
     [  0, l+t, 0],
-  ]);
+  ]));
 }
 
 module outflowDrain(inflow_od, outflow_od, length) {
@@ -210,12 +210,12 @@ module outflowDrain(inflow_od, outflow_od, length) {
   dy = sin(theta);
 
   rotate_extrude()
-  rounded_polygon([
+  polygon(curved_path_points([
     [x, 0, r],
     [x + t*dy, -t*dx, r],
     [x + t*dy + l*dx, -t*dx + l*dy, r],
     [x + l*dx, l*dy, r],
-  ]);
+  ]));
 }
 
 module positionedDrain(inflow_od, outflow_od, length) {

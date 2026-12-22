@@ -1,5 +1,5 @@
 use <../utils/scale.scad>
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 
 $fn = $preview ? 16 : 128;
 
@@ -64,14 +64,14 @@ module funnel_guide() {
   y4 = y3 + tan(guide_angle) * (guide_thickness + guide_lip_width);
   
   rotate_extrude()
-  rounded_polygon([
+  polygon(curved_path_points([
     [x1, y1, 0.5],
     [x2, y2, 0  ],
     [x2,  0, 1  ],
     [x3,  0, 1  ],
     [x3, y4, 1.5],
     [x1, y3, 4  ],
-  ]);
+  ]));
 }
 
 module funnel(depth) {
@@ -93,7 +93,7 @@ module funnel(depth) {
   r3 = funnel_lip_width - r1 - 0.1;
 
   rotate_extrude()
-  rounded_polygon([
+  polygon(curved_path_points([
     [x1, y1, r1/3],
     [x2, y2, r3],
     [x2, y4, r2],
@@ -101,7 +101,7 @@ module funnel(depth) {
     [x5, y5, r1],
     [x3, y3, r2],
     [x3, y1, r2],
-  ]);
+  ]));
 }
 
 module plunger() {
@@ -112,13 +112,13 @@ module plunger() {
   x1 = x2 - funnel_lip_width;
   
   rotate_extrude()
-  rounded_polygon([
+  polygon(curved_path_points([
     [ 0,  0,  0],
     [x1,  0, x1/2],
     [x2, y1, x1/2],
     [x2, y2, x2/2],
     [ 0, y2, 0],
-  ]);
+  ]));
 }
 
 module funnel_guide_assembly(depth) {

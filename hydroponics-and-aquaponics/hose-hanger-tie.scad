@@ -1,4 +1,4 @@
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 use <../utils/modifiers.scad>
 
 $fn = $preview ? 16 : 64;
@@ -31,7 +31,7 @@ module side_profile() {
     r2 = bracket_thickness - tolerance;
 
     copy_mirror_x()
-    rounded_polygon([
+    polygon(curved_path_points([
         [              0,                y1,                      0],
         [             x1,                y1, r1 + bracket_thickness],
         [             x1, bracket_thickness,                     r2],
@@ -40,7 +40,7 @@ module side_profile() {
         [hose_diameter/2,                 0, r2 + bracket_thickness],
         [hose_diameter/2,     hose_diameter,                     r1],
         [              0,     hose_diameter,                      0],
-    ]);
+    ]));
 }
 
 module hanger_tie() {

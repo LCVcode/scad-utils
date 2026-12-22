@@ -1,4 +1,4 @@
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 
 $fn = $preview ? 16 : 128;
 
@@ -22,14 +22,14 @@ module bottom_bender() {
     r2 = (wall_thickness - tolerance)/2;
 
     rotate_extrude()
-    rounded_polygon([
+    polygon(curved_path_points([
         [ 0,  0,  0],
         [ 0, y1,  0],
         [x1, y1, r1],
         [x1, y2, r2],
         [x2, y2, r2],
         [x2,  0, r2],
-    ]);
+    ]));
 }
 
 module top_bender() {
@@ -40,12 +40,12 @@ module top_bender() {
     r  = (wall_thickness - tolerance)/2;
 
     rotate_extrude()
-    rounded_polygon([
+    polygon(curved_path_points([
         [x1, 0, r],
         [x1, y, r],
         [x2, y, r],
         [x2, 0, r],
-    ]);
+    ]));
 }
 
 module pin_bender() {

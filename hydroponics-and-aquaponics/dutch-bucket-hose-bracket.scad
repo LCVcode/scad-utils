@@ -1,5 +1,5 @@
 use <../utils/scale.scad>
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 use <../utils/modifiers.scad>
 
 $fn = $preview ? 16 : 64;
@@ -40,7 +40,7 @@ Arguments:
 module bracket_front_profile(bh, bw, hd, hy, st) {
     difference() {
         copy_mirror_x()
-        rounded_polygon([
+        polygon(curved_path_points([
             [        0,                0,                      0],
             [        0,               bh,                      0],
             [hd/2 + st,               bh,      st + hd/2 - 0.001],
@@ -48,7 +48,7 @@ module bracket_front_profile(bh, bw, hd, hy, st) {
             [     bw/2,     bh - hd - st, bw/2 - hd - st - 0.001],
             [     bw/2, (bh - hd - st)/2,                   2*st],
             [     bw/6,                0,           bw/6 - 0.001],
-        ]);
+        ]));
 
         translate([0, bh - st - hd/2, 0]) circle(d=hd);
     }
@@ -62,12 +62,12 @@ Arguments:
     r:  curvature (mm)
 */
 module bracket_top_profile(bw, bt, r) {
-    rounded_polygon([
+    polygon(curved_path_points([
         [-bw/2,  bt/2, r],
         [ bw/2,  bt/2, r],
         [ bw/2, -bt/2, r],
         [-bw/2, -bt/2, r],
-    ]);
+    ]));
 }
 
 module bracket() {

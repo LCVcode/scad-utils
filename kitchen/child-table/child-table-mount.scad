@@ -1,4 +1,4 @@
-use <../../utils/round-poly.scad>
+use <../../utils/paths.scad>
 
 
 // Part parameters (may be changed)
@@ -36,7 +36,7 @@ function hook_profile() = let (
 ];
 
 module hook() {
-  rounded_polygon(hook_profile());
+  polygon(curved_path_points(hook_profile()));
 }
 
 hook();

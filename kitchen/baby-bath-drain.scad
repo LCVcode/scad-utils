@@ -1,4 +1,4 @@
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 use <../utils/modifiers.scad>
 use <../utils/scale.scad>
 
@@ -17,7 +17,7 @@ CURVE = THICKNESS/2 - 0.01;
 rotate_extrude()
 translate([-R+THICKNESS, 0, 0])
 rotate([0, 0, 90])
-rounded_polygon([
+polygon(curved_path_points([
   [0, THICKNESS, 0],
   [0, THICKNESS + FLANGE_LENGTH, CURVE],
   [THICKNESS, THICKNESS + FLANGE_LENGTH, CURVE],
@@ -25,4 +25,4 @@ rounded_polygon([
   [2*THICKNESS, 0, THICKNESS],
   [-LENGTH, 0, CURVE],
   [-LENGTH, THICKNESS, CURVE],
-], resolution=360/$fn);
+], resolution=360/$fn));

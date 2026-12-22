@@ -1,4 +1,4 @@
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 use <../utils/modifiers.scad>
 
 // Global fixed parameters
@@ -23,7 +23,7 @@ module slit_profile() {
   y3 = y2 + 2*r + T;
   
   copy_mirror_x()
-  rounded_polygon([
+  polygon(curved_path_points([
   [x1, y1, r],
   [x1,  0, r],
   [x2,  0, r],
@@ -32,7 +32,7 @@ module slit_profile() {
   [x3, y3, 0],
   [ 0, y3, 0],
   [ 0, y1, 0]
-  ]);
+  ]));
 }
 
 // The negative volume which is the slit that the tool will follow
@@ -49,12 +49,12 @@ module jig_front_profile() {
   r = min(tool_width / 4, border + slit_depth/2 - iota);
   
   copy_mirror_x()
-  rounded_polygon([
+  polygon(curved_path_points([
   [ 0, y1, 0],
   [x1, y1, r],
   [x1, y2, r],
   [ 0, y2, 0]
-  ]);
+  ]));
 }
 
 module jig_side_profile() {
@@ -66,14 +66,14 @@ module jig_side_profile() {
   r2 = border / 3 - iota;
   
   copy_mirror_x()
-  rounded_polygon([
+  polygon(curved_path_points([
   [ 0,  T,  0],
   [x1,  T, r1],
   [x1, y1, r2],
   [x2, y1, r2],
   [x2, y2, r2],
   [ 0, y2,  0],
-  ]);
+  ]));
   
 }
 

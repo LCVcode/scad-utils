@@ -1,4 +1,4 @@
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 
 $fn = $preview ? 16 : 360;
 
@@ -20,7 +20,7 @@ y2 = SHELF_WIDTH + LIP_THICKNESS;
 y3 = SHELF_WIDTH;
 
 rotate_extrude(angle=360, convexity=2)
-rounded_polygon([
+polygon(curved_path_points([
     [x1, 0, 0],
     [x1,y1, 0.5],
     [x2,y1, 0.5],
@@ -29,4 +29,4 @@ rounded_polygon([
     [x3,y3, 2],
     [x4,y3, 4],
     [x4, 0, 0],
-]);
+]));

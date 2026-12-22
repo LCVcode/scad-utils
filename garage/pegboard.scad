@@ -1,5 +1,5 @@
 use <../utils/scale.scad>
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 use <../utils/modifiers.scad>
 
 $fn = $preview ? 16 : 128;
@@ -52,18 +52,18 @@ module hanger_backing(width, height=2) {
   rotate([90, 0, 0])
   linear_extrude(backing_thickness)
   difference() {
-    rounded_polygon([
+    polygon(curved_path_points([
       [0, 0, PEG_RADIUS],
       [x, 0, PEG_RADIUS],
       [x, y, PEG_RADIUS],
       [0, y, PEG_RADIUS]
-    ], resolution=$preview ? 30 : 3);
-    rounded_polygon([
+    ], resolution=$preview ? 30 : 3));
+    polygon(curved_path_points([
       [    2*PEG_DIAMETER,     2*PEG_DIAMETER, PEG_RADIUS],
       [x - 2*PEG_DIAMETER,     2*PEG_DIAMETER, PEG_RADIUS],
       [x - 2*PEG_DIAMETER, y - 2*PEG_DIAMETER, PEG_RADIUS],
       [    2*PEG_DIAMETER, y - 2*PEG_DIAMETER, PEG_RADIUS]
-    ], resolution=$preview ? 30 : 3);
+    ], resolution=$preview ? 30 : 3));
   }}
 }
 
@@ -81,24 +81,24 @@ module hammer_holder() {
   translate([-x + SPACING + PEG_RADIUS, 0, -y])
   rotate([90, 0, 0])
   linear_extrude(length)
-  rounded_polygon([
+  polygon(curved_path_points([
     [ x,  y, PEG_RADIUS],
     [-x,  y, 2*min(x, y) - PEG_RADIUS - 0.1],
     [-x, -y, PEG_RADIUS],
     [ x, -y, PEG_RADIUS],
-  ]);
+  ]));
   
   // Prong lips to prevent hammer slipping off prongs
   copy_mirror_x()
   translate([-x + SPACING + PEG_RADIUS, -length, -y])
   rotate([90, 0, 0])
   linear_extrude(3)
-  rounded_polygon([
+  polygon(curved_path_points([
     [ x,  y + 6, PEG_RADIUS],
     [-x,  y + 6, 2*min(x, y) - PEG_RADIUS - 0.1],
     [-x, -y, PEG_RADIUS],
     [ x, -y, PEG_RADIUS],
-  ]);
+  ]));
 }
 // hammer_holder();
 
@@ -117,21 +117,21 @@ module large_level_holder() {
   // Main hanger
   rotate([90, -90, 0])
   linear_extrude(hanger_depth)
-  rounded_polygon([
+  polygon(curved_path_points([
     [0, 0, radius],
     [-triangle_height,  triangle_width/2, radius],
     [-triangle_height, -triangle_width/2, radius]
-  ]);
+  ]));
   
   // Lip
   translate([0, -hanger_depth, 0])
   rotate([90, -90, 0])
   linear_extrude(lip_thickness)
-  rounded_polygon([
+  polygon(curved_path_points([
     [lip_size, 0, radius],
     [-triangle_height,  triangle_width/2, radius],
     [-triangle_height, -triangle_width/2, radius]
-  ]);
+  ]));
   }
 }
 // large_level_holder();
@@ -155,14 +155,14 @@ module large_measuring_tape_holder_profile(handle_width, holder_thickness, handl
   tolerance = 1;
 
   copy_mirror_x()
-  rounded_polygon([
+  polygon(curved_path_points([
     [0, holder_thickness, 0],
     [handle_width/2 + tolerance, holder_thickness, handle_thickness/4],
     [handle_width/2 + tolerance, holder_thickness + handle_thickness/2, holder_thickness/2 - tolerance],
     [handle_width/2 + tolerance + holder_thickness, holder_thickness + handle_thickness/2, holder_thickness/2 - tolerance],
     [handle_width/2 + tolerance + holder_thickness, 0, holder_thickness/2],
     [0, 0, 0],
-  ], resolution=$preview ? 30 : 3);
+  ], resolution=$preview ? 30 : 3));
 }
 
 module large_measuring_tape_holder() {
@@ -250,7 +250,7 @@ module measuring_tape_holder() {
     r1 = tolerance * 3;
     r2 = wall_thickness / 2 - tolerance;
 
-    rounded_polygon([
+    polygon(curved_path_points([
       [ 0,  y1,  0],
       [x1,  y1, r1],
       [x1, -y1, r1],
@@ -259,19 +259,19 @@ module measuring_tape_holder() {
       [x3, -y2,  0],
       [x3, -y3,  0],
       [ 0, -y3,  0],
-    ]);
+    ]));
   }
 
   module holder_profile() {
     x = tool_width / 2 + wall_thickness;
     y = tool_thickness / 2 + wall_thickness;
 
-    rounded_polygon([
+    polygon(curved_path_points([
       [0,  y, 0],
       [x,  y, tolerance * 3 + wall_thickness],
       [x, -y, tolerance * 3 + wall_thickness],
       [0, -y, 0],
-    ]);
+    ]));
   }
 
   union() {
@@ -324,7 +324,7 @@ module triangle_hanger() {
   y2 = y1 - slot_wall_thickness;
   rotate([90, 0, 90])
   linear_extrude(slot_length, center=true)
-  rounded_polygon([
+  polygon(curved_path_points([
       [ 0, 0, 0],
       [x1,y1, 0],
       [x2,y1, 0],
@@ -333,7 +333,7 @@ module triangle_hanger() {
       [x3,y2, 0.75 * slot_wall_thickness],
       [x4,y2, 0],
       [x4, 0, 0],
-  ]);
+  ]));
 
   x5 = foot_thickness + 2*tolerance;
   x6 = x5 + slot_wall_thickness;
@@ -341,13 +341,13 @@ module triangle_hanger() {
   translate([-slot_length/2, 0, 0])
   rotate([90, 0, 180])
   linear_extrude(foot_width, center=true)
-  rounded_polygon([
+  polygon(curved_path_points([
       [x4,y1, 0],
       [x5,y1, 0],
       [x5, 0, 0],
       [x6, 0, 0],
       [x6,y2, 0],
       [x4,y2, 0],
-  ]);
+  ]));
 }
 triangle_hanger();

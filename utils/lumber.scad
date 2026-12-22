@@ -1,4 +1,4 @@
-use <round-poly.scad>
+use <paths.scad>
 use <scale.scad>
 
 // NOTE: ALL DISTANCES ARE IN INCHES
@@ -12,14 +12,14 @@ module lumber(width, height, length, radius, center=true) {
   radius = inches(radius);
   length = feet(length);
   linear_extrude(length, center=center)
-  rounded_polygon(
+  polygon(curved_path_points(
   [
     [-x, -y, radius],
     [ x, -y, radius],
     [ x,  y, radius],
     [-x,  y, radius],
   ],
-  resolution = $preview ? 30 : 5);
+  resolution = $preview ? 30 : 5));
 };
 
 module dimensional_lumber(width, height, length, center=true) {

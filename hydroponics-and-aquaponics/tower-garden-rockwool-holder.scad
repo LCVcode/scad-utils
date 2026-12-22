@@ -1,5 +1,5 @@
 use <../utils/scale.scad>
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 use <../utils/modifiers.scad>
 
 $fn = $preview ? 16 : 128;
@@ -21,7 +21,7 @@ WOOL_TOL = 0.5;
 SMALL_WOOL_CUBE_WIDTH = inches(1);
 
 /*
-  rounded_polygon([
+  curved_path_points([
     [0, 0, PEG_RADIUS],
     [x, 0, PEG_RADIUS],
     [x, y, PEG_RADIUS],
@@ -42,14 +42,14 @@ module plug_profile() {
   r2 = 2 * x3 / 3;
   r3 =  x3 / 3 - 1;
 
-  rounded_polygon([
+  polygon(curved_path_points([
     [x1, y1,  0],
     [x2, y1, r1],
     [x2, y2,  0],
     [x3, y2,  0],
     [x3, y3, r2],
     [x1, y3, r3],
-  ]);
+  ]));
 }
 
 module wool_slot() {

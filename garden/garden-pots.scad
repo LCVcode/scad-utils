@@ -1,5 +1,5 @@
 use <../utils/scale.scad>
-use <../utils/round-poly.scad>
+use <../utils/paths.scad>
 use <../utils/modifiers.scad>
 
 $fn = $preview ? 128 : 512;
@@ -31,18 +31,18 @@ module pot_profile(size, radius) {
   x2 = x1 - 2* THICKNESS;
   
   difference() {
-    rounded_polygon([
+    polygon(curved_path_points([
       [ x1/2,  x1/2, radius],
       [-x1/2,  x1/2, radius],
       [-x1/2, -x1/2, radius],
       [ x1/2, -x1/2, radius],
-    ]);
-    rounded_polygon([
+    ]));
+    polygon(curved_path_points([
       [ x2/2,  x2/2, radius - THICKNESS],
       [-x2/2,  x2/2, radius - THICKNESS],
       [-x2/2, -x2/2, radius - THICKNESS],
       [ x2/2, -x2/2, radius - THICKNESS],
-    ]);
+    ]));
   }
 }
 
